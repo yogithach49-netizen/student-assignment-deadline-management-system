@@ -6,6 +6,7 @@ const { createRoutes } = require('./routes');
 function createApp(store = createStore()) {
   const app = express();
   app.use(express.json());
+  app.use(express.static(require('path').join(__dirname, '../public')));
   const services = createServices(store);
   app.get('/health', (_req, res) => res.json({ status: 'ok' }));
   app.use('/api', createRoutes(services));
