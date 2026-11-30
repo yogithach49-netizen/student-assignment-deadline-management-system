@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Assignment & Deadline Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Student Assignment & Deadline Management System</h1>
+    <p>Organize assignments, manage deadlines and track progress</p>
+</header>
+
+<main>
+    <section id="auth">
+        <h2>Student Registration and Login</h2>
+        <input id="email" type="email" placeholder="Email">
+        <input id="password" type="password" placeholder="Password">
+        <button onclick="register()">Register</button>
+        <button onclick="login()">Login</button>
+    </section>
+
+    <div id="workspace" hidden>
+        <section>
+            <h2>Student Dashboard</h2>
+            <div class="dashboard">
+                <div class="stat">Total Assignments<h2 id="total">0</h2></div>
+                <div class="stat">Pending<h2 id="pending">0</h2></div>
+                <div class="stat">Completed<h2 id="completed">0</h2></div>
+                <div class="stat">Overdue<h2 id="overdue">0</h2></div>
+                <div class="stat">Completion<h2 id="percentage">0%</h2></div>
+            </div>
+            <button onclick="loadDashboard()">Refresh Dashboard</button>
+            <button onclick="logout()">Logout</button>
+        </section>
+
+        <section>
+            <h2>Course Management</h2>
+            <input id="courseName" placeholder="Enter course name">
+            <button onclick="addCourse()">Add Course</button>
+            <ul id="courseList"></ul>
+        </section>
+
+        <section>
+            <h2>Add Assignment</h2>
+
+            <label>Course</label>
+            <select id="courseId"></select>
+
+            <label>Assignment Title</label>
+            <input id="title" placeholder="Assignment title">
+
+            <label>Due Date</label>
+            <input id="dueDate" type="date">
+
+            <label>Priority</label>
+            <select id="priority">
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+            </select>
+
+            <label>Estimated Study Hours</label>
+            <input id="estimatedHours" type="number" min="1" value="2">
+
+            <button onclick="addAssignment()">Add Assignment</button>
+        </section>
+
+        <section>
+            <h2>Assignment List</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assignment</th>
+                            <th>Due Date</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assignmentList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Smart Study Planner</h2>
+
+            <label>Available Date</label>
+            <input id="availableDate" type="date">
+
+            <label>Available Hours</label>
+            <input id="availableHours" type="number" min="0" max="24" value="2">
+
+            <button onclick="saveAvailability()">Save Availability</button>
+            <button onclick="generatePlan()">Generate Study Plan</button>
+
+            <pre id="studyPlan"></pre>
+        </section>
+    </div>
+
+    <p id="message" role="status"></p>
+</main>
+
+<footer>
+    Student Assignment & Deadline Management System
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
