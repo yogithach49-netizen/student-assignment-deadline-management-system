@@ -1,89 +1,149 @@
 # Student Assignment & Deadline Management System
 
-A Node.js/Express implementation based on the system design in Assignment #3. It includes course and assignment management, a dashboard summary, reminder records, and a Smart Study Planner.
+## Project Information
 
-## Requirements
-- Node.js 18 or newer
+Student Name: Yogitha Chava  
+Course: CSCI 5801 - Software Engineering  
+Project Type: Individual Project  
+Category: Interactive Transaction-Based Application
+
+## Project Overview
+
+The Student Assignment and Deadline Management System helps students organize their assignments, manage deadlines, track academic progress, and plan their study time.
+
+The initial project focused on assignment management and deadline tracking. Based on the feedback received during the project presentation, the Smart Study Planner was introduced in Assignment 3 to make the system more functional than a regular dashboard.
+
+## Main Features
+
+### 1. Student Registration and Login
+- Register using an email address and password.
+- Log in to access the student account.
+- Reject duplicate registrations and incorrect passwords.
+
+### 2. Course Management
+- Add and view courses.
+- Organize assignments under their respective courses.
+- Maintain separate course records for each student.
+
+### 3. Assignment Management
+- Create assignments with titles and due dates.
+- Set High, Medium, or Low priority.
+- Enter estimated study hours.
+- Mark assignments as completed.
+- Delete assignments.
+- Maintain assignment reminder records.
+
+### 4. Student Dashboard
+- Display total assignments.
+- Display pending and completed assignments.
+- Identify overdue assignments.
+- Calculate completion percentage.
+- Update progress after assignment completion or deletion.
+
+### 5. Smart Study Planner
+
+The Smart Study Planner helps students decide when to work on their assignments rather than only displaying deadlines.
+
+The planner considers assignment deadlines, priority, estimated study hours, completed study hours, and student availability.
+
+It performs the following operations:
+
+- Accepts daily study availability from 0 to 12 hours.
+- Calculates the remaining study hours for each assignment.
+- Prioritizes assignments based on deadlines and priority.
+- Generates study sessions within a 14-day planning period.
+- Identifies assignments that cannot be completed within the available time.
+- Reports the number of additional study hours required.
+- Excludes completed assignments from future planning.
+- Records completed study sessions through the backend API.
+- Prevents duplicate recording of completed study hours.
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express.js
+- REST API
+- Node.js Test Runner
+- Supertest
+- Visual Studio Code
+- GitHub
+
+## System Architecture
+
+The application follows a layered client-server architecture.
+
+The frontend provides the student interface. The backend handles API requests, input validation, business logic, assignment management, and study plan generation. The current implementation uses an in-memory data store.
+
+## Project Development Stages
+
+1. Assignment 1 - Project selection, requirements, and project planning.
+2. Assignment 2 - Project presentation and proposed functionality.
+3. Assignment 3 - System design and introduction of the Smart Study Planner.
+4. Assignment 4 - Implementation, unit testing, and component testing.
+5. Final Project - Frontend integration, additional testing, and application demonstration.
+
+## Installation and Execution
+
+Requirements:
+- Node.js
 - npm
+- A web browser
 
-## Install and run (Windows PowerShell)
-1. Extract the ZIP file.
-2. Open the extracted folder in VS Code.
-3. Open Terminal → New Terminal.
-4. Run:
+Open the project folder in Visual Studio Code.
 
-```powershell
-npm install
-npm start
-```
+Install the required dependencies:
 
-5. Open `http://localhost:3000/health`. You should see `{"status":"ok"}`.
+    npm install
 
-## Run automated tests
+Start the application:
 
-```powershell
-npm test
-```
+    npm start
 
-Run only unit or component tests:
+For Windows PowerShell, if npm execution is restricted:
 
-```powershell
-npm run test:unit
-npm run test:component
-```
+    npm.cmd install
+    npm.cmd start
 
-The test suite contains 12 unit tests and 6 component tests (18 total).
+Open the following address in a web browser:
 
-## API overview
+    http://localhost:3000
 
-All routes except `/health`, `/api/auth/register`, and `/api/auth/login` require the `x-student-id` request header. For this coursework implementation, the header represents the authenticated student identity.
+## Testing
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/register` | Create a student account |
-| POST | `/api/auth/login` | Demo login |
-| GET / POST | `/api/courses` | List or create courses |
-| GET / POST | `/api/assignments` | List or create assignments |
-| PATCH / DELETE | `/api/assignments/:id` | Update or delete an assignment |
-| GET | `/api/dashboard` | Dashboard counts and upcoming work |
-| PUT | `/api/plan/availability` | Set available study hours by date |
-| GET | `/api/plan/today` | Generate the 14-day study plan |
-| PATCH | `/api/plan/items/:id` | Mark a planned session complete |
+The project includes unit tests, component tests, and manual application testing.
 
-Example assignment JSON:
+Run all automated tests:
 
-```json
-{
-  "title": "Cloud Computing Lab",
-  "courseId": "1",
-  "dueDate": "2030-12-01T23:59:00.000Z",
-  "priority": "High",
-  "status": "Pending",
-  "estimatedHours": 3
-}
-```
+    npm test
 
-## Important implementation notes and limitations
-- This is a coursework/testing implementation. Data is held in memory and resets when the server restarts.
-- The reminder feature creates reminder records; an actual timed background scheduler and email delivery are not implemented.
-- Authentication is simplified for local component testing. The `x-student-id` header is not production authentication.
-- The registration password hash is a demonstration placeholder, not production password hashing. Do not use real passwords.
-- The system uses an in-memory store instead of the relational database shown in Assignment #3.
+Alternatively, on Windows:
 
-## Project structure
+    npm.cmd test
 
-```text
-src/
-  app.js
-  server.js
-  data/store.js
-  middleware/auth.js
-  routes/index.js
-  services/
-  utils/errors.js
-  validators/assignmentValidator.js
-tests/
-  helpers.js
-  unit/
-  component/
-```
+Final local automated test results:
+
+- Total tests: 31
+- Passed: 31
+- Failed: 0
+- Skipped: 0
+- Pass rate: 100%
+
+Testing covers student registration, login, course management, assignment creation, input validation, assignment completion, deletion, dashboard calculations, study plan generation, insufficient study hours, and completed study session tracking.
+
+Manual testing was also performed using the browser interface and PowerShell API requests.
+
+## Current Limitations and Future Improvements
+
+- Persistent database storage.
+- Stronger session-based authentication.
+- Email and notification delivery.
+- Calendar integration.
+- Improved visual presentation of generated study sessions.
+- Study session completion directly through the browser interface.
+
+## Conclusion
+
+The final application combines assignment management, deadline tracking, progress monitoring, and automatic study planning. The Smart Study Planner extends the project beyond a basic dashboard by helping students allocate their available study time and identify assignments that are at risk of missing their deadlines.
